@@ -1,0 +1,14 @@
+{
+  "name": "Connect",
+  "short_name": "Connect",
+  "description": "Cộng đồng theo chủ đề hành tinh: kết nối những người có chung sở thích.",
+  "lang": "vi",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "images/favicon.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}

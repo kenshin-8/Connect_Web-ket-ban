@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+    <meta name="description" content="Khám phá cộng đồng Connect.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Khám phá cộng đồng | Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/discover.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/compact-ui.css">
+    <link rel="stylesheet" href="css/quality.css">
+    <link rel="stylesheet" href="css/connect-refine.css">
+    <link rel="stylesheet" href="css/header-compact.css">
+    <link rel="stylesheet" href="css/account-menu.css">
+    <link rel="stylesheet" href="css/page-themes.css">
+    <link rel="stylesheet" href="css/zodiac-universe.css">
+    <link rel="stylesheet" href="css/cosmic-color-restore.css">
+    <link rel="stylesheet" href="css/cosmic-final.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="zodiac-page zodiac-page-discover" data-zodiac-mark="♊"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a href="index.html" class="logo">Connect<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-controls="navLinks" aria-expanded="false">☰</button>
+            <div class="nav-links" id="navLinks"><a href="index.html">Trang chủ</a><a href="discover.html" aria-current="page">Khám phá</a><a href="friends.html">Bạn bè</a><a href="profile.html">Hồ sơ</a><a href="match.html">Soul Match</a><a href="square.html">Quảng trường</a><a href="voice.html">Phòng thoại</a><a href="avatar.html">Tạo Avatar</a><a href="icebreaker.html">Mini-games</a><a href="quiz.html">Trắc nghiệm</a></div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Đổi giao diện">🌙</button>
+                <div id="authArea" class="auth-area"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="discover-container">
+        <section class="discover-heading">
+            <span class="eyebrow">CỘNG ĐỒNG CONNECT</span>
+            <h1>Khám phá những người cùng sở thích</h1>
+            <p>Tìm hiểu các thành viên đã chủ động chia sẻ hồ sơ công khai.</p>
+        </section>
+
+        <section class="search-panel" aria-label="Tìm kiếm thành viên">
+            <div class="search-field">
+                <label for="searchInput">Tên thành viên</label>
+                <input type="search" id="searchInput" placeholder="Nhập tên muốn tìm...">
+            </div>
+            <div class="search-field">
+                <label for="cityFilter">Thành phố</label>
+                <input type="text" id="cityFilter" placeholder="Ví dụ: Hà Nội">
+            </div>
+            <div class="search-field">
+                <label for="interestFilter">Sở thích</label>
+                <input type="text" id="interestFilter" placeholder="Ví dụ: Đọc sách">
+            </div>
+            <button id="searchBtn" class="btn" type="button">Tìm kiếm</button>
+            <button id="clearFilters" class="btn btn-light" type="button">Xóa lọc</button>
+        </section>
+
+        <section class="members-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MỞ RỘNG KẾT NỐI</span>
+                    <h2>Thành viên công khai</h2>
+                </div>
+                <span id="memberCount" class="member-count">Đang tải...</span>
+            </div>
+            <div id="membersList" class="members-grid" aria-live="polite">
+                <p class="empty-message">Đang tải danh sách thành viên...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer"><p>© 2026 Connect. Kết nối từ những sở thích chung.</p><div class="footer-links"><a href="terms.html">Điều khoản</a><a href="privacy.html">Quyền riêng tư</a><a href="community-rules.html">Quy tắc cộng đồng</a></div></footer>
+    <script type="module" src="js/session.js"></script>
+    <script src="js/script.js"></script>
+<script src="js/nav-compact.js"></script>
+<script src="js/theme.js"></script>
+    <script type="module" src="js/discover.js"></script>
+  <script type="module" src="js/presence.js"></script>
+<script src="js/cosmic-bg.js" defer></script>
+</body>
+</html>

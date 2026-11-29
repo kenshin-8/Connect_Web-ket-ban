@@ -1,0 +1,14 @@
+/* Lớp hiệu ứng toàn màn hình (quà tặng ảo + hiệu ứng từ khóa) */
+.fx-layer { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; overflow:hidden; pointer-events:none; z-index:2147483000; display:none; }
+.fx-layer.on { display:block; }
+.fx-layer::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 30%,rgba(45,32,120,.6),rgba(8,6,28,.82)); opacity:0; transition:opacity .6s; }
+.fx-layer.night::before { opacity:1; }
+.fx-layer.night.dim::before { opacity:.72; }
+.fx-layer canvas { position:absolute; inset:0; width:100%; height:100%; }
+.fx-banners { position:absolute; top:clamp(72px,12vh,120px); left:0; right:0; display:grid; justify-items:center; gap:8px; padding:0 16px; }
+.fx-banner { max-width:min(92vw,480px); padding:10px 20px; border-radius:999px; border:1px solid #f2c66d; background:rgba(22,16,56,.88); color:#fff; font:700 15px/1.35 'DM Sans',system-ui,sans-serif; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.3); animation:fxBanner 3.3s ease both; }
+@keyframes fxBanner { 0% { opacity:0; transform:translateY(-12px) scale(.96); } 10%,82% { opacity:1; transform:none; } 100% { opacity:0; transform:translateY(-6px); } }
+@media (prefers-reduced-motion:reduce) {
+  .fx-banner { animation:none; }
+  .fx-layer::before { transition:none; }
+}

@@ -1,0 +1,43 @@
+.match-wrap { width:min(900px,calc(100% - 32px)); margin:48px auto 75px; }
+.match-wrap h1 { font:800 clamp(28px,5vw,40px) 'Manrope',sans-serif; letter-spacing:-.04em; margin:0 0 8px; }
+.quiz-q { margin:0 0 18px; padding:18px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+.quiz-q legend { padding:0 6px; font-weight:800; }
+.q-opt { display:flex; gap:10px; align-items:center; padding:9px 10px; border-radius:10px; cursor:pointer; }
+.q-opt:hover { background:var(--soft); }
+.q-opt input { accent-color:var(--primary); }
+.quiz-result { text-align:center; padding:36px; border-radius:20px; background:var(--primary-soft); }
+.quiz-result .big { font-size:64px; }
+.match-notice { padding:24px; border:1px dashed var(--border); border-radius:14px; text-align:center; color:var(--muted); }
+.match-badge { display:inline-block; margin:8px 0; padding:5px 11px; border-radius:999px; background:var(--primary); color:#fff; font-size:12px; font-weight:800; }
+.near-controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:12px 0 20px; }
+.near-controls select { padding:11px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); }
+.privacy-note { color:var(--muted); font-size:13px; }
+.match-wrap h2 { margin:38px 0 6px; font:800 24px 'Manrope',sans-serif; }
+.member-actions { display:flex; justify-content:center; margin-top:16px; }
+.soul-like-button { border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border)); border-radius:999px; padding:9px 16px; background:var(--surface); color:var(--primary); font:700 13px system-ui, sans-serif; cursor:pointer; transition:all .2s ease; }
+.soul-like-button:hover { transform:translateY(-2px); box-shadow:0 0 18px color-mix(in srgb,var(--primary) 25%,transparent); }
+.soul-like-button.is-liked { background:linear-gradient(120deg,#ff6f9d,#a879ff); color:white; border-color:transparent; box-shadow:0 0 18px #c77dff66; }
+.soul-like-button:disabled { opacity:.6; cursor:wait; }
+.member-card.soul-connected { border-color:#d9a8ff; box-shadow:0 0 0 1px #d9a8ff,0 0 28px #b77cff66; animation:soul-card-glow 2.2s ease-in-out infinite alternate; }
+@keyframes soul-card-glow { from { box-shadow:0 0 0 1px #d9a8ff,0 0 14px #b77cff44; } to { box-shadow:0 0 0 2px #f5d68a,0 0 32px #c68aff99; } }
+.soul-connection-dialog { width:min(460px,calc(100% - 28px)); padding:30px 24px 24px; border:1px solid #e4c77e88; border-radius:24px; text-align:center; color:#f8f2ff; background:radial-gradient(circle at 50% 0,#6549a2,#281d57 72%); box-shadow:0 24px 90px #08051dcc; }
+.soul-connection-dialog::backdrop { background:#100a2dbb; backdrop-filter:blur(6px); }
+.soul-connection-close { position:absolute; top:12px; right:14px; width:34px; height:34px; border:1px solid #ffffff44; border-radius:50%; background:#ffffff14; color:white; font-size:22px; cursor:pointer; }
+.soul-connection-stars { color:#f6d77f; font-size:30px; text-shadow:0 0 18px #f5d77f; animation:soul-stars 2s ease-in-out infinite alternate; }
+@keyframes soul-stars { to { transform:scale(1.08); filter:drop-shadow(0 0 10px #f5d77f); } }
+.soul-connection-dialog .eyebrow { color:#f5d77f; margin:12px 0 4px; }
+.soul-connection-dialog h2 { margin:0 0 12px; color:white; font:700 25px 'Playfair Display',Georgia,serif; }
+.soul-connection-score { color:#f6d77f; font-size:19px; font-weight:800; }
+.soul-connection-planets { color:#e2d7ff; }
+.soul-connection-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-height:8px; }
+.soul-connection-footnote { color:#ded5f2; font-size:13px; }
+.soul-connection-chat { display:inline-block; margin-top:8px; padding:10px 18px; border-radius:999px; background:#9a70ed; color:white; text-decoration:none; font-weight:800; }
+@media(prefers-reduced-motion:reduce) { .member-card.soul-connected,.soul-connection-stars { animation:none; } }
+
+/* ---- Báo hiệu người hợp gu ở gần ---- */
+.near-alert { display:flex; align-items:center; gap:10px; margin:4px 0 6px; font-weight:700; cursor:pointer; }
+.near-alert input { width:18px; height:18px; accent-color:var(--primary); }
+.near-toast { position:fixed; right:18px; bottom:18px; z-index:400; width:min(340px, calc(100vw - 36px)); padding:16px; border-radius:16px; border:1px solid rgba(111,231,247,.6); background:rgba(14,20,54,.97); color:#fff; box-shadow:0 18px 48px rgba(0,0,0,.45), 0 0 24px rgba(111,231,247,.18); }
+.near-toast strong { display:block; margin-bottom:4px; color:#fff; }
+.near-toast p { margin:0 0 12px; color:#d9e0f0; font-size:13px; }
+.near-toast-actions { display:flex; gap:8px; }

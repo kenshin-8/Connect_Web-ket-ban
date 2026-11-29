@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+connect-test-accounts.csv
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+
+connect-two-test-accounts.csv
+.env.test.local
+
+!.env.test.example

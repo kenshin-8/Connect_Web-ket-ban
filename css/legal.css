@@ -1,0 +1,9 @@
+/* Trang pháp lý: Điều khoản, Quyền riêng tư, Quy tắc cộng đồng */
+.legal-wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px 72px; line-height: 1.75; }
+.legal-wrap h1 { font-family: "Playfair Display", serif; margin: 6px 0 8px; }
+.legal-wrap h2 { margin: 34px 0 8px; font-size: 1.2rem; }
+.legal-wrap ul { padding-left: 22px; }
+.legal-wrap li { margin: 4px 0; }
+.legal-meta { color: var(--muted); font-size: 14px; }
+.legal-draft { margin: 18px 0 26px; padding: 14px 16px; border: 1px solid #d9a441; border-radius: 12px; background: rgba(217, 164, 65, .12); font-size: 14px; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; }

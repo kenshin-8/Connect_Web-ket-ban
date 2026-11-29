@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Soul Quiz: khám phá hành tinh và tính cách của bạn trên Connect."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Soul Quiz | Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/discover.css">
+    <link rel="stylesheet" href="css/match.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/compact-ui.css">
+    <link rel="stylesheet" href="css/quality.css">
+    <link rel="stylesheet" href="css/connect-refine.css">
+    <link rel="stylesheet" href="css/header-compact.css">
+    <link rel="stylesheet" href="css/account-menu.css">
+    <link rel="stylesheet" href="css/page-themes.css">
+    <link rel="stylesheet" href="css/zodiac-universe.css">
+    <link rel="stylesheet" href="css/cosmic-color-restore.css">
+    <link rel="stylesheet" href="css/cosmic-final.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="zodiac-page zodiac-page-quiz" data-zodiac-mark="♍"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a href="index.html" class="logo">Connect<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-controls="navLinks" aria-expanded="false">☰</button>
+            <div class="nav-links" id="navLinks"><a href="index.html">Trang chủ</a><a href="discover.html">Khám phá</a><a href="friends.html">Bạn bè</a><a href="profile.html">Hồ sơ</a><a href="match.html">Soul Match</a><a href="square.html">Quảng trường</a><a href="voice.html">Phòng thoại</a><a href="avatar.html">Tạo Avatar</a><a href="icebreaker.html">Mini-games</a><a href="quiz.html" aria-current="page">Trắc nghiệm</a></div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Đổi giao diện">🌙</button>
+                <div id="authArea" class="auth-area"></div>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="match-wrap">
+        <span class="eyebrow">SOUL QUIZ</span>
+        <h1>Bạn đến từ tinh cầu nào?</h1>
+        <p class="privacy-note">6 câu hỏi ngắn để Connect gợi ý những người hợp gu với bạn. Chọn theo cảm giác đầu tiên nhé.</p>
+        <form id="quizForm"><button type="submit" id="quizSubmit" class="btn">Xem tinh cầu của tôi</button><p id="quizMessage" aria-live="polite"></p></form>
+        <section id="quizResult" class="quiz-result" hidden>
+            <div class="big" id="resultIcon"></div><h2 id="resultName"></h2><p id="resultDesc"></p>
+            <a href="match.html" class="btn">Xem Soul Match →</a>
+        </section>
+    </main>
+    <footer class="site-footer"><p>© 2026 Connect. Kết nối từ những sở thích chung.</p><div class="footer-links"><a href="terms.html">Điều khoản</a><a href="privacy.html">Quyền riêng tư</a><a href="community-rules.html">Quy tắc cộng đồng</a></div></footer>
+    <script type="module" src="js/session.js"></script>
+    <script src="js/script.js"></script>
+<script src="js/nav-compact.js"></script>
+    <script src="js/theme.js"></script>
+    <script type="module" src="js/quiz.js"></script>
+  <script type="module" src="js/presence.js"></script>
+<script src="js/cosmic-bg.js" defer></script>
+</body>
+</html>

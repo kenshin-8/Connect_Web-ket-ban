@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Soul Match: tìm người có tần số tâm hồn hợp với bạn trên Connect."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Soul Match | Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/discover.css">
+    <link rel="stylesheet" href="css/match.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/compact-ui.css">
+    <link rel="stylesheet" href="css/quality.css"><link rel="stylesheet" href="css/safety.css">
+    <link rel="stylesheet" href="css/connect-refine.css">
+    <link rel="stylesheet" href="css/cosmic-feature-polish.css">
+    <link rel="stylesheet" href="css/header-compact.css">
+    <link rel="stylesheet" href="css/account-menu.css">
+    <link rel="stylesheet" href="css/page-themes.css">
+    <link rel="stylesheet" href="css/zodiac-universe.css">
+    <link rel="stylesheet" href="css/cosmic-color-restore.css">
+    <link rel="stylesheet" href="css/cosmic-final.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="zodiac-page zodiac-page-match" data-zodiac-mark="♓"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a href="index.html" class="logo">Connect<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-controls="navLinks" aria-expanded="false">☰</button>
+            <div class="nav-links" id="navLinks"><a href="index.html">Trang chủ</a><a href="discover.html">Khám phá</a><a href="friends.html">Bạn bè</a><a href="profile.html">Hồ sơ</a><a href="match.html" aria-current="page">Soul Match</a><a href="square.html">Quảng trường</a><a href="voice.html">Phòng thoại</a><a href="avatar.html">Tạo Avatar</a><a href="icebreaker.html">Mini-games</a><a href="quiz.html">Trắc nghiệm</a></div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Đổi giao diện">🌙</button>
+                <div id="authArea" class="auth-area"></div>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="match-wrap">
+        <span class="eyebrow">SOUL MATCH</span>
+        <h1>Những người đồng điệu với bạn</h1>
+        <p id="guestNotice" class="match-notice" hidden>Vui lòng <a href="login.html">đăng nhập</a> để xem gợi ý.</p>
+        <p id="quizNotice" class="match-notice" hidden>Bạn chưa làm Soul Quiz. <a href="quiz.html">Làm ngay (1 phút) →</a></p>
+        <div id="matchApp" hidden>
+            <p id="myPlanet" class="privacy-note"></p>
+            <p class="privacy-note">Độ hợp gu được tính từ kết quả Soul Quiz, tinh cầu và sở thích chung. Chỉ hiển thị hồ sơ công khai.</p>
+            <div id="soulList" class="members-grid"></div>
+            <h2>📍 Người hợp gu ở gần bạn</h2>
+            <p class="privacy-note">Tùy chọn, chỉ bật khi bạn bấm quét. Vị trí được làm tròn (~1 km), chỉ dùng để tính khoảng cách và bạn có thể xóa bất cứ lúc nào.</p>
+            <div class="near-controls">
+                <label for="radius">Bán kính</label>
+                <select id="radius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="20">20 km</option></select>
+                <button type="button" id="scanBtn" class="btn">Quét gần tôi</button>
+                <button type="button" id="stopShare" class="btn btn-light" hidden>Ngừng chia sẻ vị trí</button>
+            </div>
+            <label class="near-alert"><input type="checkbox" id="nearAlert"> 🔔 Báo cho tôi khi có người hợp gu (từ 70%) ở gần</label>
+            <p class="privacy-note">Khi bật, trang sẽ tự cập nhật vị trí làm tròn mỗi phút và báo khi có người mới phù hợp. Chỉ hoạt động khi trang Soul Match đang mở; tắt hoặc bấm "Ngừng chia sẻ" để dừng và xóa vị trí.</p>
+            <p id="nearMessage" aria-live="polite"></p>
+            <div id="nearList" class="members-grid"><p class="empty-message">Bạn chưa quét.</p></div>
+        </div>
+    </main>
+    <footer class="site-footer"><p>© 2026 Connect. Kết nối từ những sở thích chung.</p><div class="footer-links"><a href="terms.html">Điều khoản</a><a href="privacy.html">Quyền riêng tư</a><a href="community-rules.html">Quy tắc cộng đồng</a></div></footer>
+    <script type="module" src="js/session.js"></script>
+    <script src="js/script.js"></script>
+<script src="js/nav-compact.js"></script>
+    <script src="js/theme.js"></script>
+    <script type="module" src="js/match.js"></script>
+  <script type="module" src="js/presence.js"></script>
+<script src="js/cosmic-bg.js" defer></script>
+</body>
+</html>

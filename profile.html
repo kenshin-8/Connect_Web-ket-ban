@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+    <meta name="description" content="Quản lý hồ sơ Connect.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Hồ sơ cá nhân | Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/avatar-hologram.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/compact-ui.css">
+    <link rel="stylesheet" href="css/quality.css">
+    <link rel="stylesheet" href="css/connect-refine.css">
+    <link rel="stylesheet" href="css/header-compact.css">
+    <link rel="stylesheet" href="css/account-menu.css">
+    <link rel="stylesheet" href="css/page-themes.css">
+    <link rel="stylesheet" href="css/zodiac-universe.css">
+    <link rel="stylesheet" href="css/cosmic-color-restore.css">
+    <link rel="stylesheet" href="css/cosmic-final.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="zodiac-page zodiac-page-profile" data-zodiac-mark="♌"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a href="index.html" class="logo">Connect<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-controls="navLinks" aria-expanded="false">☰</button>
+            <div class="nav-links" id="navLinks"><a href="index.html">Trang chủ</a><a href="discover.html">Khám phá</a><a href="friends.html">Bạn bè</a><a href="profile.html" aria-current="page">Hồ sơ</a><a href="match.html">Soul Match</a><a href="square.html">Quảng trường</a><a href="voice.html">Phòng thoại</a><a href="avatar.html">Tạo Avatar</a><a href="icebreaker.html">Mini-games</a><a href="quiz.html">Trắc nghiệm</a></div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Đổi giao diện">🌙</button>
+                <div id="authArea" class="auth-area"></div>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="profile-container">
+        <section class="profile-card">
+            <span class="eyebrow">TÀI KHOẢN CỦA BẠN</span>
+            <h1>Hồ sơ cá nhân</h1>
+            <p class="subtitle">Chia sẻ những điều bạn yêu thích với cộng đồng Connect.</p>
+            <section class="profile-cover-editor" aria-labelledby="coverTitle">
+                <div class="profile-cover-preview" id="coverPreview"><span>YOUR CONNECT STORY</span></div>
+                <div class="cover-editor-controls">
+                    <div><h2 id="coverTitle">Ảnh bìa hồ sơ</h2><p>Chọn ảnh ngang để tạo dấu ấn riêng. Ảnh tối đa 5 MB.</p></div>
+                    <label class="cover-upload-btn" for="coverFile">Chọn ảnh bìa</label>
+                    <input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                    <button type="button" id="removeCover" class="cover-remove-btn">Gỡ ảnh</button>
+                </div>
+                <p id="coverMessage" class="cover-message" role="status"></p>
+            </section>
+            <section class="profile-avatar-section">
+                <h2>Avatar của tôi</h2>
+                <div class="avatar-planet-row">
+                <div id="savedAvatarDisplay">
+                    <svg id="profileAvatarCanvas" viewBox="10 10 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar của tôi">
+                        <path id="backHair" d="M65 95 Q55 20 120 25 Q185 20 175 95 L170 160 L70 160 Z" fill="#30251f"/>
+                        <rect id="neck" x="105" y="155" width="30" height="40" rx="10" fill="#f1c7a5"/>
+                        <path id="body" d="M65 190 Q120 165 175 190 L200 285 L40 285 Z" fill="#6c63ff"/>
+                        <path id="face" d="M120 50 C65 50 65 90 70 125 C75 165 95 180 120 180 C145 180 165 165 170 125 C175 90 175 50 120 50 Z" fill="#f1c7a5"/>
+                        <g id="avatarEyes" fill="#30251f"><ellipse cx="100" cy="112" rx="5" ry="7"/><ellipse cx="140" cy="112" rx="5" ry="7"/></g>
+                        <path id="avatarMouth" d="M108 145 Q120 155 132 145" stroke="#a34f4f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path id="frontHair" d="M68 95 Q75 35 120 45 Q165 35 172 95 Q150 70 130 80 Q100 60 68 95" fill="#30251f"/>
+                    </svg>
+                </div>
+                <div id="profilePlanetBadge" class="planet-orb-badge" hidden aria-live="polite"></div>
+                </div>
+                <section class="avatar-holo-panel" aria-labelledby="avatarHoloTitle">
+                    <div class="avatar-holo-heading"><span>YOUR IDENTITY IN CONNECT UNIVERSE</span><h3 id="avatarHoloTitle">Avatar Hologram 3D</h3></div>
+                    <div id="profileAvatarHologram" class="avatar-holo-host"></div>
+                </section>
+                <a href="avatar.html" class="edit-avatar-btn">✏️ Chỉnh sửa Avatar</a>
+                <a href="quiz.html" class="retake-soul-quiz">✦ Làm lại Bài test tâm hồn</a>
+            </section>
+            <form id="profileForm">
+                <label for="displayName">Tên hiển thị</label>
+                <input type="text" id="displayName" maxlength="50" placeholder="Tên bạn muốn mọi người nhìn thấy" required>
+                <label for="headline">Dòng giới thiệu ngắn</label>
+                <input type="text" id="headline" maxlength="90" placeholder="Ví dụ: Khám phá thế giới qua công nghệ và sáng tạo">
+                <label for="city">Thành phố</label>
+                <input type="text" id="city" maxlength="100" placeholder="Ví dụ: Hà Nội">
+                <label for="bio">Giới thiệu bản thân</label>
+                <textarea id="bio" maxlength="500" rows="4" placeholder="Hãy kể một chút về bạn..."></textarea>
+                <label for="interests">Sở thích</label>
+                <input type="text" id="interests" placeholder="Đọc sách, âm nhạc, thể thao...">
+                <label for="zodiac">Cung hoàng đạo</label>
+                <select id="zodiac"><option value="">Không chia sẻ</option><option value="Bạch Dương">♈ Bạch Dương</option><option value="Kim Ngưu">♉ Kim Ngưu</option><option value="Song Tử">♊ Song Tử</option><option value="Cự Giải">♋ Cự Giải</option><option value="Sư Tử">♌ Sư Tử</option><option value="Xử Nữ">♍ Xử Nữ</option><option value="Thiên Bình">♎ Thiên Bình</option><option value="Thiên Yết">♏ Thiên Yết</option><option value="Nhân Mã">♐ Nhân Mã</option><option value="Ma Kết">♑ Ma Kết</option><option value="Bảo Bình">♒ Bảo Bình</option><option value="Song Ngư">♓ Song Ngư</option></select>
+                <small class="privacy-note">Chỉ lưu tên cung, không lưu ngày sinh. Cung giúp Soul Match tính độ hợp theo nguyên tố.</small>
+                <section class="soul-card-editor" aria-labelledby="soulCardTitle">
+                    <h2 id="soulCardTitle">✦ Soul Card – Danh thiếp tâm hồn</h2>
+                    <p>Chọn tối đa 6 từ khóa để giới thiệu những điều bạn muốn chia sẻ.</p>
+                    <label for="soulTags">Từ khóa (phân cách bằng dấu phẩy)</label>
+                    <input type="text" id="soulTags" maxlength="180" placeholder="Hướng nội, thích mèo, mê âm nhạc...">
+                    <div id="soulCardPreview" class="soul-card-preview" aria-live="polite">
+                        <span class="soul-card-empty">Từ khóa của bạn sẽ xuất hiện ở đây.</span>
+                    </div>
+                </section>
+                <label class="visibility-option" for="isVisible">
+                    <input type="checkbox" id="isVisible">
+                    <span><strong>Hiển thị hồ sơ trong cộng đồng</strong><small>Chỉ bật nếu bạn muốn hồ sơ xuất hiện trên trang Khám phá.</small></span>
+                </label>
+                <div class="profile-visibility-tools">
+                    <div><strong>Trang hồ sơ công khai</strong><small>Xem trước những gì người khác có thể nhìn thấy.</small></div>
+                    <a id="publicProfileLink" href="public-profile.html" target="_blank" rel="noopener">Xem hồ sơ ↗</a>
+                </div>
+                <button type="submit" id="saveBtn" class="btn profile-save-btn">Lưu hồ sơ</button>
+                <p id="profileMessage" role="status" aria-live="polite"></p>
+            </form>
+            <section class="profile-posts-editor" aria-labelledby="postsTitle">
+                <div class="posts-heading"><div><h2 id="postsTitle">Dòng thời gian của tôi</h2><p>Chia sẻ một cập nhật ngắn trên hồ sơ Connect.</p></div><span id="postCount">0 bài viết</span></div>
+                <form id="profilePostForm" class="profile-post-form">
+                    <textarea id="profilePostBody" rows="3" maxlength="500" placeholder="Hôm nay bạn muốn chia sẻ điều gì?" required></textarea>
+                    <div><small>Tối đa 500 ký tự</small><button type="submit" id="publishPostBtn">Đăng bài</button></div>
+                </form>
+                <div id="profilePostsList" class="profile-posts-list"><p class="posts-empty">Đang tải bài viết…</p></div>
+                <p id="postsMessage" role="status" class="posts-message"></p>
+            </section>
+        </section>
+    </main>
+    <footer class="site-footer"><p>© 2026 Connect. Bạn luôn kiểm soát thông tin được chia sẻ.</p><div class="footer-links"><a href="terms.html">Điều khoản</a><a href="privacy.html">Quyền riêng tư</a><a href="community-rules.html">Quy tắc cộng đồng</a></div></footer>
+    <script type="module" src="js/session.js"></script>
+    <script src="js/script.js"></script>
+<script src="js/nav-compact.js"></script>
+<script src="js/theme.js"></script>
+    <script type="module" src="js/profile.js"></script>
+  <script type="module" src="js/presence.js"></script>
+<script src="js/cosmic-bg.js" defer></script>
+</body>
+</html>

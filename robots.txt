@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /account-settings.html
+Disallow: /login.html
+Disallow: /public-profile.html
+
+# Đổi YOUR-DOMAIN bằng tên miền thật: chạy `npm run set-site-url -- https://ten-mien.com`
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

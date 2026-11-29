@@ -1,0 +1,76 @@
+/* Connect Universe – hành tinh thành viên bay quanh tinh cầu (tên + hành tinh thay cho avatar) */
+.planet3d-wrap .planet3d-orbit-lines{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;pointer-events:none}
+.p3-ring-front,.p3-ring-back{fill:none;stroke-linecap:round}
+.p3-ring-front{stroke-width:1.5;stroke-opacity:.8}
+.p3-ring-back{stroke-width:1;stroke-opacity:.38;stroke-dasharray:3 6}
+
+/* Bảng màu từng họ hành tinh */
+.planet-aurora{--p3-hi:#eafff9;--p3-mid:#5df2cf;--p3-lo:#7a5cff;--p3-dark:#1d1260;--p3-glow:rgba(93,242,207,.7)}
+.planet-terra{--p3-hi:#e6ffbf;--p3-mid:#4fd68a;--p3-lo:#1f7fb8;--p3-dark:#08304f;--p3-glow:rgba(79,214,138,.65)}
+.planet-nova{--p3-hi:#fff3c4;--p3-mid:#ffb04a;--p3-lo:#ff5a3a;--p3-dark:#5c1210;--p3-glow:rgba(255,128,64,.75)}
+.planet-luna{--p3-hi:#ffffff;--p3-mid:#d6defc;--p3-lo:#8b97d9;--p3-dark:#2f3470;--p3-glow:rgba(190,205,255,.75)}
+.planet-unknown{--p3-hi:#f2f0ff;--p3-mid:#a79ccf;--p3-lo:#5d5496;--p3-dark:#1d1a4a;--p3-glow:rgba(167,156,207,.6)}
+
+/* Quả cầu hành tinh */
+.p3-orb{position:relative;display:block;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,var(--p3-hi) 0,var(--p3-mid) 26%,var(--p3-lo) 62%,var(--p3-dark) 100%);
+  box-shadow:0 0 10px var(--p3-glow),0 0 24px var(--p3-glow),inset -5px -6px 10px rgba(0,0,0,.45),inset 2px 2px 5px rgba(255,255,255,.35);
+  transition:transform .2s ease,box-shadow .2s ease}
+.p3-orb:before,.p3-orb:after{content:"";position:absolute;pointer-events:none}
+.p3-orb:before{inset:0;border-radius:50%;background-size:220% 100%;animation:p3-drift 11s linear infinite}
+.planet-aurora .p3-orb:before{background-image:repeating-linear-gradient(-20deg,transparent 0 16%,rgba(255,255,255,.2) 16% 25%,transparent 25% 40%)}
+.planet-terra .p3-orb:before{background-image:radial-gradient(ellipse at 30% 40%,rgba(120,230,150,.65) 0 22%,transparent 24%),radial-gradient(ellipse at 72% 62%,rgba(150,240,170,.55) 0 18%,transparent 20%),radial-gradient(ellipse at 55% 22%,rgba(255,255,255,.25) 0 10%,transparent 12%)}
+.planet-nova .p3-orb:before{background-image:repeating-linear-gradient(8deg,transparent 0 14%,rgba(255,236,170,.28) 14% 22%,transparent 22% 36%)}
+.planet-nova .p3-orb:after{left:-36%;top:30%;width:172%;height:40%;border:2px solid rgba(255,214,150,.9);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 8px rgba(255,160,80,.6)}
+.planet-luna .p3-orb:before{background-image:radial-gradient(circle at 30% 34%,rgba(70,80,150,.4) 0 9%,transparent 11%),radial-gradient(circle at 66% 58%,rgba(70,80,150,.35) 0 12%,transparent 14%),radial-gradient(circle at 42% 74%,rgba(70,80,150,.3) 0 7%,transparent 9%)}
+
+/* Nút hành tinh trên quỹ đạo (kích thước và vị trí do JS đặt mỗi khung hình) */
+.planet3d-orbit-node{position:absolute;display:block;padding:0;border:0;background:none;color:#fff;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto;overflow:visible;transition:opacity .25s ease}
+.planet3d-orbit-node[hidden]{display:none}
+.planet3d-orbit-node.is-occluded{opacity:0;pointer-events:none}
+.planet3d-orbit-node:hover .p3-orb,.planet3d-orbit-node:focus-visible .p3-orb,.planet3d-orbit-node.is-selected .p3-orb{transform:scale(1.16);box-shadow:0 0 0 3px rgba(120,235,255,.35),0 0 18px var(--p3-glow),0 0 36px var(--p3-glow),inset -5px -6px 10px rgba(0,0,0,.45),inset 2px 2px 5px rgba(255,255,255,.35)}
+.planet3d-orbit-node:focus-visible{outline:3px solid #64e8ff;outline-offset:6px;border-radius:50%}
+.planet3d-orbit-node.is-me .p3-orb{outline:2px dashed #ffd36b;outline-offset:3px}
+.planet3d-orbit-node .planet3d-presence-dot{right:-2px;top:-2px;bottom:auto;z-index:2}
+
+/* Nhãn: chữ trắng sáng, không làm mờ bằng opacity */
+.p3-label{position:absolute;left:50%;top:100%;display:grid;justify-items:center;gap:1px;padding:2px 9px 3px;border:1px solid rgba(140,170,255,.4);border-radius:12px;background:rgba(6,9,36,.78);white-space:nowrap;text-align:center;pointer-events:none;transform:translate(-50%,5px) scale(var(--ls,1));transform-origin:50% 0}
+.p3-name{max-width:132px;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:12px;font-weight:800;line-height:1.2;text-shadow:0 1px 3px #000}
+.p3-world{color:#e6ecff;font-size:10px;font-weight:700;line-height:1.2;letter-spacing:.03em;text-shadow:0 1px 2px #000}
+/* Tên chỉ hiện khi chạm / rê chuột / chọn hành tinh */
+.p3-label{opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+.planet3d-orbit-node:hover .p3-label,.planet3d-orbit-node:focus-visible .p3-label,.planet3d-orbit-node:focus .p3-label,.planet3d-orbit-node.is-selected .p3-label{opacity:1;visibility:visible}
+.planet3d-orbit-node:hover,.planet3d-orbit-node:focus-visible,.planet3d-orbit-node.is-selected{z-index:20}
+.planet3d-orbit-node.is-me .p3-label{border-color:rgba(255,211,107,.75)}
+.planet3d-orbit-node.is-selected .p3-label{border-color:rgba(120,235,255,.85)}
+
+/* Dòng hành tinh trong thẻ thành viên + chú giải */
+.planet3d-card-world{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 6px;color:#fff;font-size:13px;font-weight:700}
+.p3-orb-inline{display:inline-block;flex:none;width:16px;height:16px}
+.planet3d-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:10px auto 0;padding:0;list-style:none;color:#fff;font-size:11px;font-weight:700}
+.planet3d-legend li{display:inline-flex;align-items:center;gap:6px}
+
+@keyframes p3-drift{to{background-position:220% 0}}
+@media(max-width:560px){.p3-name{max-width:96px;font-size:11px}.p3-world{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.p3-orb:before{animation:none}.p3-orb,.planet3d-orbit-node,.p3-label{transition:none}}
+
+/* Hành tinh "Chưa khám phá": 8 sắc màu riêng, tránh toàn bộ bị xám */
+.planet-unknown.tint-0{--p3-hi:#fff0f8;--p3-mid:#ff7ac8;--p3-lo:#b83cff;--p3-dark:#3a0f66;--p3-glow:rgba(255,122,200,.7)}
+.planet-unknown.tint-1{--p3-hi:#e8fbff;--p3-mid:#4fd8ff;--p3-lo:#2f6bff;--p3-dark:#0a2166;--p3-glow:rgba(79,216,255,.7)}
+.planet-unknown.tint-2{--p3-hi:#fff6c9;--p3-mid:#ffc93f;--p3-lo:#ff7a1f;--p3-dark:#5a2208;--p3-glow:rgba(255,190,70,.72)}
+.planet-unknown.tint-3{--p3-hi:#eaffd9;--p3-mid:#7bea5b;--p3-lo:#12a37a;--p3-dark:#06402f;--p3-glow:rgba(123,234,91,.65)}
+.planet-unknown.tint-4{--p3-hi:#f1e8ff;--p3-mid:#a77bff;--p3-lo:#5a3cff;--p3-dark:#1c0f66;--p3-glow:rgba(167,123,255,.72)}
+.planet-unknown.tint-5{--p3-hi:#ffece6;--p3-mid:#ff7a5c;--p3-lo:#d12a5c;--p3-dark:#4d0a2a;--p3-glow:rgba(255,122,92,.72)}
+.planet-unknown.tint-6{--p3-hi:#e2fff7;--p3-mid:#3fe6c4;--p3-lo:#1b8fd6;--p3-dark:#073a5c;--p3-glow:rgba(63,230,196,.68)}
+.planet-unknown.tint-7{--p3-hi:#fff0d9;--p3-mid:#ffa45c;--p3-lo:#e0407a;--p3-dark:#52123a;--p3-glow:rgba(255,164,92,.7)}
+.planet-unknown .p3-orb:before{background-image:repeating-linear-gradient(-14deg,transparent 0 18%,rgba(255,255,255,.16) 18% 26%,transparent 26% 44%);animation:p3-drift 16s linear infinite}
+
+/* Gợi ý lần đầu + nút Soul Quiz */
+.planet3d-first-hint{position:absolute;left:50%;bottom:10px;z-index:7;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:8px 8px 8px 14px;border:1px solid rgba(120,235,255,.6);border-radius:22px;background:rgba(8,14,52,.92);box-shadow:0 0 18px rgba(80,200,255,.3);color:#fff;font-size:12px;font-weight:700;transform:translateX(-50%);animation:planet-card-in .3s ease-out}
+.planet3d-first-hint[hidden]{display:none}
+.planet3d-first-hint button{width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.planet3d-quiz-link[hidden]{display:none}
+.planet3d-quiz-link{display:inline-block;margin:10px 0 0;padding:8px 14px;border-radius:20px;background:linear-gradient(100deg,#6725e9,#bd37ee);color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 0 16px rgba(156,54,255,.55)}
+.planet3d-quiz-link:hover{text-decoration:none;filter:brightness(1.1)}
+@media(prefers-reduced-motion:reduce){.planet3d-first-hint{animation:none}}
+

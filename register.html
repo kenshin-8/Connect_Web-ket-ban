@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Tạo tài khoản Connect và kết nối với cộng đồng cùng sở thích."><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest"><meta property="og:type" content="website"><meta property="og:site_name" content="Connect"><meta property="og:title" content="Đăng ký | Connect"><meta property="og:description" content="Tạo tài khoản Connect và kết nối với cộng đồng cùng sở thích."><meta property="og:url" content="https://YOUR-DOMAIN/register.html"><meta property="og:image" content="https://YOUR-DOMAIN/images/logo.png"><meta property="og:locale" content="vi_VN"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://YOUR-DOMAIN/register.html"><link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Đăng ký | Connect</title><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/auth.css">    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/compact-ui.css">
+    <link rel="stylesheet" href="css/quality.css">
+    <link rel="stylesheet" href="css/connect-refine.css">
+    <link rel="stylesheet" href="css/page-themes.css">
+    <link rel="stylesheet" href="css/zodiac-universe.css">
+    <link rel="stylesheet" href="css/cosmic-color-restore.css">
+    <link rel="stylesheet" href="css/cosmic-final.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="zodiac-page zodiac-page-auth" data-zodiac-mark="✦"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a><main id="main" class="auth-container"><section class="auth-card"><a href="index.html" class="logo">Connect<span>.</span></a><span class="eyebrow">THAM GIA CỘNG ĐỒNG</span><h1>Tạo tài khoản</h1><p>Bắt đầu xây dựng hồ sơ Connect của bạn.</p>
+<form id="registerForm" novalidate>
+<label for="username">Tên hiển thị</label>
+<input type="text" id="username" name="username" autocomplete="nickname" placeholder="Tên của bạn" minlength="3" maxlength="30" required aria-describedby="usernameHint">
+<small class="auth-hint" id="usernameHint">Từ 3–30 ký tự; khoảng trắng thừa sẽ được tự động chuẩn hóa.</small>
+
+<label for="email">Email</label>
+<input type="email" id="email" name="email" autocomplete="email" placeholder="email@example.com" required aria-describedby="emailHint">
+<small class="auth-hint" id="emailHint">Email sẽ được chuyển về chữ thường trước khi gửi.</small>
+
+<label for="password">Mật khẩu</label>
+<div class="auth-password-field">
+  <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Ít nhất 10 ký tự, gồm chữ và số" required aria-describedby="passwordRules">
+  <button type="button" class="auth-toggle-password" data-toggle-password="password" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+</div>
+<div class="auth-strength" aria-live="polite">
+  <div class="auth-strength-track"><span id="passwordStrengthBar"></span></div>
+  <p id="passwordStrengthText">Độ mạnh mật khẩu: chưa nhập</p>
+</div>
+<ul class="auth-password-rules" id="passwordRules">
+  <li data-rule="length">Ít nhất 10 ký tự</li>
+  <li data-rule="letter">Có ít nhất một chữ cái</li>
+  <li data-rule="number">Có ít nhất một chữ số</li>
+</ul>
+
+<label for="confirmPassword">Nhập lại mật khẩu</label>
+<div class="auth-password-field">
+  <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required aria-describedby="confirmMessage">
+  <button type="button" class="auth-toggle-password" data-toggle-password="confirmPassword" aria-label="Hiện mật khẩu xác nhận" aria-pressed="false">Hiện</button>
+</div>
+<small id="confirmMessage" class="auth-field-message" aria-live="polite"></small>
+
+<label class="consent-row" for="acceptTerms"><input type="checkbox" id="acceptTerms" required><span>Tôi từ đủ 18 tuổi và đồng ý với <a href="terms.html" target="_blank" rel="noopener">Điều khoản</a>, <a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> và <a href="community-rules.html" target="_blank" rel="noopener">Quy tắc cộng đồng</a>.</span></label>
+<button type="submit" id="registerBtn">Tạo tài khoản</button>
+<p id="registerMessage" role="status" aria-live="polite"></p>
+</form>
+<p class="auth-footer">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p></section></main><script type="module" src="js/auth.js"></script><script src="js/cosmic-bg.js" defer></script>
+</body></html>

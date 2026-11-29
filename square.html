@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Quảng trường Connect: chia sẻ khoảnh khắc ẩn danh và bình chọn cùng cộng đồng."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Quảng trường | Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/match.css">
+    <link rel="stylesheet" href="css/square.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/safety.css">
+    <link rel="stylesheet" href="css/compact-ui.css">
+    <link rel="stylesheet" href="css/quality.css">
+    <link rel="stylesheet" href="css/connect-refine.css">
+    <link rel="stylesheet" href="css/header-compact.css">
+    <link rel="stylesheet" href="css/account-menu.css">
+    <link rel="stylesheet" href="css/page-themes.css">
+    <link rel="stylesheet" href="css/zodiac-universe.css">
+    <link rel="stylesheet" href="css/cosmic-color-restore.css">
+    <link rel="stylesheet" href="css/cosmic-final.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="zodiac-page zodiac-page-square" data-zodiac-mark="♒"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a href="index.html" class="logo">Connect<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-controls="navLinks" aria-expanded="false">☰</button>
+            <div class="nav-links" id="navLinks"><a href="index.html">Trang chủ</a><a href="discover.html">Khám phá</a><a href="friends.html">Bạn bè</a><a href="profile.html">Hồ sơ</a><a href="match.html">Soul Match</a><a href="square.html" aria-current="page">Quảng trường</a><a href="voice.html">Phòng thoại</a><a href="avatar.html">Tạo Avatar</a><a href="icebreaker.html">Mini-games</a><a href="quiz.html">Trắc nghiệm</a></div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Đổi giao diện">🌙</button>
+                <div id="authArea" class="auth-area"></div>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="match-wrap">
+        <span class="eyebrow">QUẢNG TRƯỜNG</span>
+        <h1>Nơi chia sẻ những điều thầm kín</h1>
+        <p class="privacy-note">Bài viết hiển thị bằng biệt danh ngẫu nhiên, không kèm tên hay hồ sơ của bạn. Hãy tôn trọng nhau và không đăng thông tin cá nhân.</p>
+        <p id="guestNotice" class="match-notice" hidden>Vui lòng <a href="login.html">đăng nhập</a> để vào Quảng trường.</p>
+        <div id="sqApp" hidden>
+            <section class="sq-compose">
+                <textarea id="momentBody" maxlength="500" rows="3" placeholder="Bạn đang nghĩ gì? Thêm #chủ_đề để mọi người tìm thấy bạn..."></textarea>
+                <div class="sq-row">
+                    <label class="btn btn-light">📎 Ảnh/Video<input id="momentFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden></label>
+                    <button type="button" id="recBtn" class="btn btn-light">🎙️ Ghi âm</button>
+                    <button type="button" id="pollToggle" class="btn btn-light" aria-expanded="false" aria-controls="pollBuilder">📊 Bình chọn</button>
+                    <span id="mediaInfo" class="privacy-note"></span>
+                    <button type="button" id="postBtn" class="btn" style="margin-left:auto">Đăng</button>
+                </div>
+                <div id="pollBuilder" class="poll-builder" hidden>
+                    <p class="privacy-note">Nội dung ô viết phía trên là câu hỏi. Thêm 2–4 lựa chọn; phiếu bầu hoàn toàn ẩn danh.</p>
+                    <div id="pollOptions"></div>
+                    <div class="sq-row">
+                        <button type="button" id="pollAddOpt" class="btn btn-light">＋ Thêm lựa chọn</button>
+                        <label class="poll-duration">Kết thúc sau
+                            <select id="pollHours">
+                                <option value="">Không giới hạn</option>
+                                <option value="24">24 giờ</option>
+                                <option value="72">3 ngày</option>
+                                <option value="168">7 ngày</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <p id="postMessage" class="privacy-note" aria-live="polite"></p>
+            </section>
+            <div class="sq-row"><input id="tagSearch" placeholder="Tìm theo thẻ, ví dụ: âm_nhạc"><button id="tagGo" class="btn btn-light" type="button">Lọc</button></div>
+            <div id="trending" class="sq-tags"></div>
+            <p><button type="button" id="blockedBtn" class="safety-link">Danh sách đã chặn</button></p>
+            <section id="inbox" class="sq-inbox" hidden><strong>💬 Tin nhắn của tôi</strong><div id="inboxList"></div></section>
+            <div id="feed"></div>
+        </div>
+        <dialog id="dmDialog"><strong id="dmTitle">Tin nhắn kín</strong><div id="dmLog"></div>
+            <div class="sq-row"><input id="dmInput" maxlength="500" placeholder="Nhập tin nhắn..."><button id="dmSend" class="btn" type="button">Gửi</button><button id="dmClose" class="btn btn-light" type="button">Đóng</button></div>
+        </dialog>
+    </main>
+    <footer class="site-footer"><p>© 2026 Connect. Kết nối từ những sở thích chung.</p><div class="footer-links"><a href="terms.html">Điều khoản</a><a href="privacy.html">Quyền riêng tư</a><a href="community-rules.html">Quy tắc cộng đồng</a></div></footer>
+    <script type="module" src="js/session.js"></script>
+    <script src="js/script.js"></script>
+<script src="js/nav-compact.js"></script>
+    <script src="js/theme.js"></script>
+    <script type="module" src="js/square.js"></script>
+  <script type="module" src="js/presence.js"></script>
+<script src="js/cosmic-bg.js" defer></script>
+</body>
+</html>

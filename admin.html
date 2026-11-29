@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Bảng điều khiển quản trị Connect."><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <title>Connect Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&family=Playfair+Display:wght@600;700&display=swap">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/mobile-ux.css">
+</head>
+<body class="adm"><a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+    <div id="gate" class="adm-gate" aria-live="polite">Đang kiểm tra quyền truy cập...</div>
+    <div id="adminApp" class="adm-shell" hidden>
+        <aside class="adm-side" id="side">
+            <div class="adm-brand"><strong>Connect<i>.</i> Admin</strong><span>ADMIN PANEL</span></div>
+            <nav class="adm-nav" aria-label="Danh mục quản trị">
+                <a href="#overview"><b>✦</b>Tổng quan</a>
+                <span class="adm-nav-label">QUẢN LÝ NGƯỜI DÙNG</span>
+                <a href="#users"><b>♙</b>Tìm kiếm tài khoản</a>
+                <a href="#admins"><b>♛</b>Phân quyền Admin</a>
+                <a href="#locked"><b>⊘</b>Tài khoản bị khóa</a>
+                <span class="adm-nav-label">HỆ THỐNG</span>
+                <a href="#reports"><b>⚑</b>Báo cáo nội dung</a>
+                <a href="#stats"><b>◈</b>Thống kê hệ thống</a>
+                <a href="#logs"><b>☰</b>Nhật ký hoạt động</a>
+            </nav>
+            <div class="adm-side-foot"><b id="meName">—</b><span id="meRole"></span><br><a href="index.html">← Về trang Connect</a></div>
+        </aside>
+        <main class="adm-main" id="main">
+            <div class="adm-top">
+                <div><button class="adm-menu" id="menuBtn" type="button" aria-label="Mở danh mục">☰</button><h1 id="viewTitle">Tổng quan</h1><p id="viewSub"></p></div>
+            </div>
+            <section class="adm-stats" aria-label="Chỉ số chính">
+                <div class="adm-stat"><span>Người dùng</span><strong id="stTotal">—</strong><small id="stNew"></small></div>
+                <div class="adm-stat is-ok"><span>Đang hoạt động</span><strong id="stActive">—</strong><small>đăng nhập trong 7 ngày</small></div>
+                <div class="adm-stat"><span>Email xác minh</span><strong id="stVerified">—</strong><small id="stVerPct"></small></div>
+                <div class="adm-stat is-bad"><span>Tài khoản bị khóa</span><strong id="stLocked">—</strong><small id="stAdmins"></small></div>
+            </section>
+            <div id="view"></div>
+        </main>
+    </div>
+    <dialog id="dlg" class="adm-dialog"></dialog>
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

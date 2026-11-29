@@ -1,0 +1,62 @@
+.discover-container { width:min(1120px, calc(100% - 40px)); margin:56px auto 80px; }
+.discover-heading { max-width:760px; margin:0 auto 38px; text-align:center; }
+.eyebrow { display:inline-block; font-weight:800; margin-bottom:10px; }
+.discover-heading h1 { font-size:clamp(30px, 5vw, 46px); line-height:1.12; letter-spacing:-.04em; margin-bottom:14px; }
+.discover-heading p { color:var(--muted); font-size:16px; }
+.search-panel { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)) auto auto; gap:12px; align-items:end; padding:20px; background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); margin-bottom:48px; }
+.search-field { min-width:0; }
+.search-field label { display:block; font-size:13px; font-weight:700; margin:0 0 7px; }
+.search-field input { width:100%; min-width:0; padding:12px 13px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; }
+.search-field input:focus { outline:3px solid color-mix(in srgb, var(--primary) 15%, transparent); border-color:var(--primary); }
+.btn { font:inherit; font-weight:700; cursor:pointer; color:white; white-space:nowrap; }
+.btn:disabled { opacity:.6; cursor:wait; }
+.btn-light { color:var(--text); background:var(--soft); }
+.section-heading { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:22px; }
+.section-heading .eyebrow { margin-bottom:5px; }
+.section-heading h2 { font-size:27px; letter-spacing:-.03em; }
+.member-count { color:var(--muted); font-size:14px; }
+.members-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(235px, 1fr)); gap:20px; align-items:stretch; }
+.member-card { min-width:0; padding:22px; background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); transition:transform .2s ease, box-shadow .2s ease; }
+.member-card:hover { transform:translateY(-3px); box-shadow:0 16px 35px rgba(30, 41, 59, .09); }
+.member-avatar { width:100%; height:178px; display:grid; place-items:center; overflow:hidden; margin-bottom:17px; background:var(--soft); border-radius:14px; }
+.member-avatar svg { max-width:100%; }
+.member-avatar-fallback { width:76px; height:76px; margin:0 auto 17px; border-radius:50%; font-weight:800; }
+.member-name { font-size:19px; margin-bottom:5px; }
+.member-city, .member-bio { color:var(--muted); font-size:14px; line-height:1.65; margin:7px 0; overflow-wrap:anywhere; }
+.member-interests { margin-top:16px; }
+.interests-title { color:var(--text); font-size:13px; font-weight:800; margin-bottom:9px; }
+.interest-tag, .interest-empty { display:inline-block; margin:0 6px 7px 0; padding:6px 10px; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-size:12px; }
+.interest-empty { background:var(--soft); color:var(--muted); }
+.empty-message { grid-column:1 / -1; padding:35px 20px; text-align:center; color:var(--muted); background:var(--surface); border:1px dashed var(--border); border-radius:14px; }
+@media (max-width: 900px) {
+  .search-panel { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .search-panel .btn { width:100%; }
+}
+@media (max-width: 560px) {
+  .discover-container { width:min(100% - 28px, 1120px); margin-top:36px; }
+  .search-panel { grid-template-columns:1fr; padding:16px; }
+  .section-heading { align-items:start; flex-direction:column; }
+  .members-grid { grid-template-columns:1fr; }
+}
+.member-actions { display:flex; justify-content:center; margin-top:16px; }
+.soul-like-button { border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border)); border-radius:999px; padding:9px 16px; background:var(--surface); color:var(--primary); font:700 13px system-ui, sans-serif; cursor:pointer; transition:all .2s ease; }
+.soul-like-button:hover { transform:translateY(-2px); box-shadow:0 0 18px color-mix(in srgb,var(--primary) 25%,transparent); }
+.soul-like-button.is-liked { background:linear-gradient(120deg,#ff6f9d,#a879ff); color:white; border-color:transparent; box-shadow:0 0 18px #c77dff66; }
+.soul-like-button:disabled { opacity:.6; cursor:wait; }
+.member-card.soul-connected { border-color:#d9a8ff; box-shadow:0 0 0 1px #d9a8ff,0 0 28px #b77cff66; animation:soul-card-glow 2.2s ease-in-out infinite alternate; }
+@keyframes soul-card-glow { from { box-shadow:0 0 0 1px #d9a8ff,0 0 14px #b77cff44; } to { box-shadow:0 0 0 2px #f5d68a,0 0 32px #c68aff99; } }
+.soul-connection-dialog { width:min(460px,calc(100% - 28px)); padding:30px 24px 24px; border:1px solid #e4c77e88; border-radius:24px; text-align:center; color:#f8f2ff; background:radial-gradient(circle at 50% 0,#6549a2,#281d57 72%); box-shadow:0 24px 90px #08051dcc; }
+.soul-connection-dialog::backdrop { background:#100a2dbb; backdrop-filter:blur(6px); }
+.soul-connection-close { position:absolute; top:12px; right:14px; width:34px; height:34px; border:1px solid #ffffff44; border-radius:50%; background:#ffffff14; color:white; font-size:22px; cursor:pointer; }
+.soul-connection-stars { color:#f6d77f; font-size:30px; text-shadow:0 0 18px #f5d77f; animation:soul-stars 2s ease-in-out infinite alternate; }
+@keyframes soul-stars { to { transform:scale(1.08); filter:drop-shadow(0 0 10px #f5d77f); } }
+.soul-connection-dialog .eyebrow { color:#f5d77f; margin:12px 0 4px; }
+.soul-connection-dialog h2 { margin:0 0 12px; color:white; font:700 25px 'Playfair Display',Georgia,serif; }
+.soul-connection-score { color:#f6d77f; font-size:19px; font-weight:800; }
+.soul-connection-planets { color:#e2d7ff; }
+.soul-connection-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-height:8px; }
+.soul-connection-footnote { color:#ded5f2; font-size:13px; }
+.soul-connection-chat { display:inline-block; margin-top:8px; padding:10px 18px; border-radius:999px; background:#9a70ed; color:white; text-decoration:none; font-weight:800; }
+@media(prefers-reduced-motion:reduce) { .member-card.soul-connected,.soul-connection-stars { animation:none; } }
+.member-profile-link { display:inline-flex; margin-top:12px; padding:8px 12px; border:1px solid var(--border); border-radius:9px; color:var(--primary); font-size:12px; font-weight:800; text-decoration:none; }
+.member-profile-link:hover { background:var(--primary-soft); }
